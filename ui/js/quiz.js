@@ -1,4 +1,4 @@
-/* Bible Quiz (apps 1.0) - single screen (Home, By book, Question and Answer, Final score).
+/* Bible Quiz (apps 1.1) - single screen (Home, By book, Question and Answer, Final score).
    English twin of the Quiz Biblico apps: same logic, texts from the Bible Quiz site.
    Routes in the address (#inicio, #livros, #quiz/geral, #quiz/at, #quiz/nt, #quiz/livro-40),
    so the Android Back button works inside the WebView.
@@ -17,7 +17,10 @@
   var CHAVE_FEITOS = "bible-quiz-app-done-v1";
   var CHAVE_TEMA = "bible-quiz-app-mode";
   var CHAVE_COR = "bible-quiz-app-color";
-  var LINK_DOWNLOAD = "https://github.com/RomuloCSR/bible-quiz/releases/latest";
+  var LINK_ANDROID = "https://github.com/RomuloCSR/bible-quiz-android-app-apk";
+  var LINK_WINDOWS = "https://github.com/RomuloCSR/bible-quiz-windows-app";
+  var LINK_LINUX = "https://github.com/RomuloCSR/bible-quiz-linux-app";
+  var LINK_SITE = "https://www.biblialivre.app.br/bible-quiz/";
   var PAYPAL = "rocosari@gmail.com";
   var ONDE = "Wisdom and Knowledge";
 
@@ -505,8 +508,11 @@
       milhar(D.total) + " questions from the 66 books of the Bible, with a hint and the verse.\n" +
       "Bible text: WEB (public domain, modern English).\n" +
       "Free, no ads, and it works without internet.\n\n" +
-      "Download here: " + LINK_DOWNLOAD + "\n" +
-      "Android: download the .apk file and tap it to install.\n\n" +
+      "Download here:\n" +
+      "Android (phone): " + LINK_ANDROID + "\n" +
+      "Windows (computer): " + LINK_WINDOWS + "\n" +
+      "Linux (computer): " + LINK_LINUX + "\n\n" +
+      "Play on the site: " + LINK_SITE + "\n\n" +
       "Voluntary donations to the ministry via PayPal: " + PAYPAL;
   }
   window.QuizIndicarTexto = textoIndicar;

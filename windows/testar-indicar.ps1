@@ -16,7 +16,7 @@ if (-not $botao) { "BOTAO NAO ACHADO" } else {
   $botao.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke()
   Start-Sleep -Seconds 2
   $txt = Get-Clipboard -Raw
-  if ($txt -like "Bible Quiz - Wisdom and Knowledge*releases/latest*PayPal: rocosari@gmail.com*") { "COPIAR_OK" } else { "COPIAR_FALHOU: [$txt]" }
+  if ($txt -like "Bible Quiz - Wisdom and Knowledge*Android (phone): https://github.com/RomuloCSR/bible-quiz-android-app-apk*Windows (computer): https://github.com/RomuloCSR/bible-quiz-windows-app*Linux (computer): https://github.com/RomuloCSR/bible-quiz-linux-app*https://www.biblialivre.app.br/bible-quiz/*PayPal: rocosari@gmail.com*") { "COPIAR_OK" } else { "COPIAR_FALHOU: [$txt]" }
   ($txt -split "`n")[0]
 }
 $p.CloseMainWindow() | Out-Null; Start-Sleep -Seconds 2

@@ -76,7 +76,7 @@ Everything the app needs is in this repository; nothing is read from other folde
 | `ui/` | the quiz screen (HTML, CSS and JavaScript); `ui/dados/perguntas.js` is generated, do not edit it by hand |
 | `windows/src/app.cpp` | the Windows window (WebView2) that opens `ui/index.html` |
 | `windows/kit/` | Microsoft WebView2 SDK files (`WebView2.h` and `WebView2Loader.dll`) |
-| `windows/compilar.ps1` / `windows/empacotar.ps1` | build `BibleQuiz.exe` / make `release-1.0\BibleQuiz-Windows.zip` |
+| `windows/compilar.ps1` / `windows/empacotar.ps1` | build `BibleQuiz.exe` / make `release-1.1\BibleQuiz-Windows.zip` |
 | `windows/capturar-janela.ps1` / `windows/testar-indicar.ps1` | test: screenshot of the real window / test of "Recommend the app" |
 | `dados/perguntas-en/` | the questions, one JSON file per book (01-GEN to 66-REV) |
 | `dados/site/` | `livros.js` (book names) and `todas.js` (verse reference and text), copied from the site |
@@ -93,8 +93,8 @@ powershell -ExecutionPolicy Bypass -File windows\empacotar.ps1
 powershell -ExecutionPolicy Bypass -File ferramentas\testes.ps1
 ```
 
-The check must say `RESULTADO: OK, iguais`. The zip goes to `release-1.0\BibleQuiz-Windows.zip` and the screenshots to
-`release-1.0\_capturas\` (both outside git). The app keeps its data in `%LOCALAPPDATA%\BibleQuiz`.
+The check must say `RESULTADO: OK, iguais`. The zip goes to `release-1.1\BibleQuiz-Windows.zip` and the screenshots to
+`release-1.1\_capturas\` (both outside git). The app keeps its data in `%LOCALAPPDATA%\BibleQuiz`.
 
 ## License
 

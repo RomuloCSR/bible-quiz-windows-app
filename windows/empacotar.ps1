@@ -1,4 +1,4 @@
-# empacotar.ps1 - gera release-1.0\BibleQuiz-Windows.zip (pasta BibleQuiz com BibleQuiz.exe,
+# empacotar.ps1 - gera release-1.1\BibleQuiz-Windows.zip (pasta BibleQuiz com BibleQuiz.exe,
 # WebView2Loader.dll, ui\ e README.txt). A pasta ui\ e copiada de ui\ (raiz do repositorio) a cada vez.
 # Rode antes o compilar.ps1.
 # Uso: powershell -ExecutionPolicy Bypass -File windows\empacotar.ps1 [nome-do-zip]
@@ -8,7 +8,7 @@ $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 $raiz  = (Resolve-Path "..").Path  # raiz deste repositorio
 $pasta = "build\pacote\BibleQuiz"
-$saida = Join-Path $raiz "release-1.0"
+$saida = Join-Path $raiz "release-1.1"
 $zip   = Join-Path $saida $Nome
 
 Remove-Item -Recurse -Force "build\pacote" -ErrorAction SilentlyContinue
@@ -17,7 +17,7 @@ Copy-Item "build\BibleQuiz.exe", "kit\WebView2Loader.dll" $pasta
 Copy-Item "..\ui" $pasta -Recurse
 
 $leia = @"
-Bible Quiz - Wisdom and Knowledge - App for Windows 1.0
+Bible Quiz - Wisdom and Knowledge - App for Windows 1.1
 
 To open: double-click BibleQuiz.exe.
 No installation needed, and it works without internet.
@@ -28,7 +28,7 @@ click "More info" and then "Run anyway".
 This message appears because the app is free and not sold in a store.
 
 Bible text: WEB (public domain, ebible.org)
-Open project: https://github.com/RomuloCSR/bible-quiz
+Open project: https://github.com/RomuloCSR/bible-quiz-windows-app
 Site: https://www.biblialivre.app.br/bible-quiz/
 Found an error? Please report it only on GitHub, in the Issues tab.
 Voluntary donations to the ministry via PayPal: rocosari@gmail.com
