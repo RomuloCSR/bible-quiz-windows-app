@@ -1,5 +1,5 @@
 /* =============================================================================
-- PROJETO: Bible Quiz - Aplicativo para Windows 1.0
+- PROJETO: Bible Quiz - Aplicativo para Windows 1.1
 - OBJETIVO: Janela do Windows (WebView2) que abre a tela única do quiz (ui\index.html).
 -           Copiado do Quiz Bíblico para Windows; textos da janela em inglês.
 -           Estrutura copiada do Aplicativo Windows da Bíblia ARC-1911, sem kernel.

@@ -1,14 +1,14 @@
-# Bible Quiz para Windows 1.0: testes por script (rode depois de compilar.ps1 e empacotar.ps1).
+# Bible Quiz para Windows 1.1: testes por script (rode depois de compilar.ps1 e empacotar.ps1).
 #  1. Teste do sorteio e do fluxo da tela (teste-sorteio.html no Edge headless).
 #  2. Capturas no Edge (WebView do Edge, o mesmo motor do WebView2): PC 1360x768.
 #  3. App Windows de verdade: abre o BibleQuiz.exe do zip, tira o print de cada tela e testa "Recommend the app".
 #  4. Palavras proibidas e "PIX" no app, no pacote e no RELEASE.md = 0.
-# Saida: release-1.0\_capturas\ e release-1.0\_capturas\resultado-testes.txt (fora do git)
+# Saida: release-1.1\_capturas\ e release-1.1\_capturas\resultado-testes.txt (fora do git)
 # Uso: powershell -ExecutionPolicy Bypass -File ferramentas\testes.ps1
 $ErrorActionPreference = 'Continue'
 $app   = Split-Path -Parent $PSScriptRoot  # raiz deste repositorio
 $raiz  = $app
-$out   = Join-Path $raiz 'release-1.0\_capturas'
+$out   = Join-Path $raiz 'release-1.1\_capturas'
 New-Item -ItemType Directory -Force $out | Out-Null
 $edge  = "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe"
 $perfil = Join-Path $env:TEMP 'biblequiz-edge-perfil'
@@ -63,7 +63,7 @@ $n = (Get-ChildItem $out -Filter 'edge-*.png').Count
 L "2. Capturas Edge (PC 1360x768): $n arquivos"
 
 # ---------- 3. App Windows de verdade ----------
-$zip = Join-Path $raiz 'release-1.0\BibleQuiz-Windows.zip'
+$zip = Join-Path $raiz 'release-1.1\BibleQuiz-Windows.zip'
 $tmp = Join-Path $env:TEMP 'biblequiz-win-teste'
 Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
 Expand-Archive $zip $tmp
@@ -97,7 +97,7 @@ $arquivos = @(Get-ChildItem (Join-Path $app 'ui') -Recurse -File | Where-Object 
 $arquivos += Get-ChildItem (Join-Path $app 'windows\src\app.cpp')
 $arquivos += Get-ChildItem (Join-Path $app 'README.md')
 $arquivos += Get-ChildItem (Join-Path $app 'windows') -File -Filter *.ps1
-$arquivos += Get-ChildItem (Join-Path $raiz 'release-1.0\RELEASE.md') -ErrorAction SilentlyContinue
+$arquivos += Get-ChildItem (Join-Path $raiz 'release-1.1\RELEASE.md') -ErrorAction SilentlyContinue
 $arquivos += Get-ChildItem (Join-Path $tmp 'BibleQuiz\README.txt')
 $achou = 0
 foreach ($f in $arquivos) {

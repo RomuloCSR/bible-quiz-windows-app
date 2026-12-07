@@ -160,7 +160,9 @@
         D.livros[0].perguntas.forEach(function (p) { if (p.id === "GEN-010") orig = p.text; });
         ok(txt === orig.replace(/(^|\s)(8|9)\s/g, "$1$2"), "versiculos: o texto continua o mesmo (so o numero virou sobrescrito)");
         var ind = fr.contentWindow.QuizIndicarTexto();
-        ok(/releases\/latest/.test(ind) && /PayPal: rocosari@gmail\.com$/.test(ind) && !/PIX/i.test(ind), "Recommend the app: texto com link e PayPal, sem PIX");
+        ok(ind.indexOf("Android (phone): https://github.com/RomuloCSR/bible-quiz-android-app-apk\nWindows (computer): https://github.com/RomuloCSR/bible-quiz-windows-app\nLinux (computer): https://github.com/RomuloCSR/bible-quiz-linux-app\n") > 0 && ind.indexOf("https://www.biblialivre.app.br/bible-quiz/") > 0 && !/\.apk|releases/.test(ind) && /PayPal: rocosari@gmail\.com$/.test(ind) && !/PIX/i.test(ind), "Recommend the app: 3 links dos apps, site e PayPal, sem PIX e sem linha do .apk");
+        var sob = fr.contentWindow.document.getElementById("sobre").innerHTML;
+        ok(sob.indexOf('href="https://github.com/RomuloCSR/bible-quiz-windows-app"') > 0 && sob.indexOf('href="https://github.com/RomuloCSR/bible-quiz-windows-app/issues"') > 0 && !/RomuloCSR\/bible-quiz["<]/.test(sob) && sob.indexOf('App version 1.1') > 0, "About: GitHub e Issues de bible-quiz-windows-app, versao 1.1");
       } catch (e) { ok(false, "versiculos: erro: " + e.message); }
       fim();
     };
